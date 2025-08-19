@@ -1,0 +1,14 @@
+{
+  "name": "entity-resolution-prototype",
+  "version": "1.0.0",
+  "description": "Step 0: Find all accounts a user holds (Entity Resolution) - Full working prototype with D3 graph",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "ChatGPT",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}

@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Customer Entity Resolution Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.8.5/d3.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo">CE</div>
+      <div>
+        <h1>Customer Entity Resolution Dashboard</h1>
+        <p>Deterministic & fuzzy linking with confidence scoring. Hover edges for reasons; hover nodes for account details.</p>
+      </div>
+    </div>
+
+    <div class="actions">
+      <div class="control">
+        <label>Merge threshold <span id="mergeVal">0.90</span></label>
+        <input id="merge" type="range" min="0.5" max="1.0" step="0.01" value="0.9" />
+      </div>
+      <div class="control">
+        <label>Possible threshold <span id="possibleVal">0.60</span></label>
+        <input id="possible" type="range" min="0.4" max="0.89" step="0.01" value="0.6" />
+      </div>
+
+      <button id="run" class="btn primary">Run Resolution</button>
+
+      <label class="filelabel">
+        <input id="file" type="file" accept=".json" />
+        Upload JSON
+      </label>
+
+      <button id="useSample" class="btn">Load Sample</button>
+
+      <div class="split">
+        <button id="downloadJson" class="btn">Download JSON</button>
+        <button id="downloadCsv" class="btn">Download CSV</button>
+        <button id="downloadPdf" class="btn">Download PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <aside id="sidebar">
+      <div class="card">
+        <h3>Summary</h3>
+        <div id="stats" class="stats">
+          <div class="stat"><span class="k">Entities</span><span class="v">—</span></div>
+          <div class="stat"><span class="k">Accounts</span><span class="v">—</span></div>
+          <div class="stat warn"><span class="k">Suspicious accounts</span><span class="v">—</span></div>
+          <div class="stat note"><span class="k">Possible links</span><span class="v">—</span></div>
+          <div class="stat"><span class="k">Last updated</span><span class="v">—</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Filters</h3>
+        <div class="filters">
+          <div>
+            <label>Bank</label>
+            <div id="bankList" class="chips"></div>
+          </div>
+          <div>
+            <label>Risk</label>
+            <div class="chips">
+              <button class="chip" data-risk="All">All</button>
+              <button class="chip" data-risk="Low">Low</button>
+              <button class="chip" data-risk="Medium">Medium</button>
+              <button class="chip" data-risk="High">High</button>
+            </div>
+          </div>
+          <div>
+            <label>Search</label>
+            <input id="search" class="search" placeholder="Account ID / Holder" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Legend</h3>
+        <ul class="legend">
+          <li><span class="dot entity"></span> Entity</li>
+          <li><span class="dot acc low"></span> Account (Low)</li>
+          <li><span class="dot acc med"></span> Account (Medium)</li>
+          <li><span class="dot acc high"></span> Account (High)</li>
+          <li><span class="line owns"></span> owns</li>
+          <li><span class="line possible"></span> possible link (dashed)</li>
+        </ul>
+      </div>
+    </aside>
+
+    <section id="canvas">
+      <div id="graph"></div>
+    </section>
+  </main>
+
+  <footer>
+    <small>Prototype — demo only. For production replace mock data & hashing with secure PSI/AA consent rails and proper access controls.</small>
+  </footer>
+</body>
+</html>
